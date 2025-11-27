@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+\section{A}
+No, ISP X should not advertise that path to ISP B. ISP A is contained within the
+path to the prefix in question. Thus, if ISP A fails, there is no point using that
+same path via ISP B. Furthermore, by advertising to ISP B, ISP X may potentially
+recieve traffic from ISP B's other customers, as ISP X would be conatined within
+the path towards that prefix when an advertisement is sent to ISP B.
+\section{B}
+ISP A's decision depends on whether or not the route to be advertised
+brings a better service for ISP Y. If ISP Y does not yet have a route
+towards that prefix, then the path shuold be advertised, as it brings
+internet service to ISP Y. Now, assuming
+that ISP Y does know a route to the prefix,
+if it is determined that it does bring
+a better service to ISP Y, then the path should be advertised, as it brings
+a better service to the customer. If it is determined that it does not bring
+a better service to ISP Y, then the path should not be advertised, as it brings
+a worse service to the customer. ISP A should not be concerned about the costs
+incurred by ISP B and ISP Z, as by sending a BGP advertisement, these ISPs are
+implicitly agreeing that traffic may be routed through their network.
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
